@@ -1,29 +1,51 @@
 public class KonversiSuhu extends javax.swing.JFrame {
     public KonversiSuhu() {
         initComponents();
+        
+        angka.addKeyListener(new java.awt.event.KeyAdapter() {
+        public void keyTyped(java.awt.event.KeyEvent evt) {
+            char c = evt.getKeyChar();
+            if (!Character.isDigit(c) && c != '.' && c != '-') {
+                evt.consume(); // blokir karakter non-numerik
+            }
+        }
+    });
+        
+    angka.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+    public void insertUpdate(javax.swing.event.DocumentEvent e) { konversiOtomatis(); }
+    public void removeUpdate(javax.swing.event.DocumentEvent e) { konversiOtomatis(); }
+    public void changedUpdate(javax.swing.event.DocumentEvent e) { konversiOtomatis(); }
+});
     }
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        groupKonversi = new javax.swing.ButtonGroup();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         angka = new javax.swing.JTextField();
-        kel = new javax.swing.JButton();
         jLabel3 = new javax.swing.JLabel();
         Hasil = new javax.swing.JLabel();
-        fah = new javax.swing.JButton();
-        rea = new javax.swing.JButton();
+        konversi = new javax.swing.JButton();
         keluar = new javax.swing.JButton();
+        cToF = new javax.swing.JRadioButton();
+        cToK = new javax.swing.JRadioButton();
+        cToR = new javax.swing.JRadioButton();
+
+        groupKonversi.add(cToF);
+        groupKonversi.add(cToK);
+        groupKonversi.add(cToR);
+        cToF.setSelected(true);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        jLabel1.setFont(new java.awt.Font("Tahoma", 0, 18)); // NOI18N
         jLabel1.setText("APLIKASI KONVERSI SUHU");
 
-        jLabel2.setText("Masukkan Suhu (C)");
+        jLabel2.setText("Masukkan Suhu");
 
-        angka.setText("Dalam Celsius");
         angka.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusGained(java.awt.event.FocusEvent evt) {
                 angkaFocusGained(evt);
@@ -33,28 +55,14 @@ public class KonversiSuhu extends javax.swing.JFrame {
             }
         });
 
-        kel.setText("Kelvin");
-        kel.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                kelActionPerformed(evt);
-            }
-        });
-
         jLabel3.setText("Hasil Konversi     :  ");
 
         Hasil.setText("....");
 
-        fah.setText("Fahrenheit");
-        fah.addActionListener(new java.awt.event.ActionListener() {
+        konversi.setText("Konversi");
+        konversi.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                fahActionPerformed(evt);
-            }
-        });
-
-        rea.setText("Reamor");
-        rea.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                reaActionPerformed(evt);
+                konversiActionPerformed(evt);
             }
         });
 
@@ -65,6 +73,12 @@ public class KonversiSuhu extends javax.swing.JFrame {
             }
         });
 
+        cToF.setText("Celsius -> Fahrenheit");
+
+        cToK.setText(" Celcius -> Kelvin");
+
+        cToR.setText("Celcius -> Reamor");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -72,28 +86,28 @@ public class KonversiSuhu extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(132, 132, 132)
-                        .addComponent(jLabel1))
-                    .addGroup(layout.createSequentialGroup()
                         .addGap(38, 38, 38)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel2)
-                                    .addComponent(jLabel3))
-                                .addGap(18, 18, 18)
+                                .addComponent(jLabel2)
+                                .addGap(35, 35, 35)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(angka, javax.swing.GroupLayout.PREFERRED_SIZE, 214, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(Hasil)))
+                                    .addComponent(cToF)
+                                    .addComponent(cToK)
+                                    .addComponent(cToR)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(konversi)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(keluar))))
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(kel)
+                                .addComponent(jLabel3)
                                 .addGap(18, 18, 18)
-                                .addComponent(fah)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(rea)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(keluar)))))
-                .addContainerGap(38, Short.MAX_VALUE))
+                                .addComponent(Hasil))))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(90, 90, 90)
+                        .addComponent(jLabel1)))
+                .addContainerGap(39, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -105,55 +119,79 @@ public class KonversiSuhu extends javax.swing.JFrame {
                     .addComponent(jLabel2)
                     .addComponent(angka, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
+                .addComponent(cToF)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(cToK)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(cToR)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 14, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(konversi)
+                    .addComponent(keluar))
+                .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel3)
                     .addComponent(Hasil))
-                .addGap(31, 31, 31)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(kel)
-                    .addComponent(fah)
-                    .addComponent(rea)
-                    .addComponent(keluar))
-                .addContainerGap(151, Short.MAX_VALUE))
+                .addGap(67, 67, 67))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void kelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_kelActionPerformed
+    private void konversiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_konversiActionPerformed
         try {
-            double celsius = Double.parseDouble(angka.getText());
-            double kelvin = celsius + 273.15;
-            Hasil.setText(String.format("%.2f Kelvin", kelvin));
-        } catch (NumberFormatException e) {
-            Hasil.setText("Input tidak valid!");
-        }
-    }//GEN-LAST:event_kelActionPerformed
+        double celsius = Double.parseDouble(angka.getText());
+        double hasil = 0;
+        String satuan = "";
 
-    private void fahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fahActionPerformed
-        try {
-            double celsius = Double.parseDouble(angka.getText());
-            double fahrenheit = (celsius * 9/5) + 32;
-            Hasil.setText(String.format("%.2f Fahrenheit", fahrenheit));
-        } catch (NumberFormatException e) {
-            Hasil.setText("Input tidak valid!");
+        if (cToF.isSelected()) {
+            hasil = (celsius * 9 / 5) + 32;
+            satuan = "Fahrenheit";
+        } else if (cToK.isSelected()) {
+            hasil = celsius + 273.15;
+            satuan = "Kelvin";
+        } else if (cToR.isSelected()) {
+            hasil = celsius * 4 / 5;
+            satuan = "Reamur";
         }
-    }//GEN-LAST:event_fahActionPerformed
 
-    private void reaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_reaActionPerformed
-        try {
-            double celsius = Double.parseDouble(angka.getText());
-            double reamur = celsius * 4/5;
-            Hasil.setText(String.format("%.2f Reamur", reamur));
-        } catch (NumberFormatException e) {
-            Hasil.setText("Input tidak valid!");
-        }
-    }//GEN-LAST:event_reaActionPerformed
+        Hasil.setText(String.format("%.2f %s", hasil, satuan));
+    } catch (NumberFormatException e) {
+        Hasil.setText("Input tidak valid!");
+    }
+    }//GEN-LAST:event_konversiActionPerformed
 
     private void keluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_keluarActionPerformed
         System.exit(0);
     }//GEN-LAST:event_keluarActionPerformed
 
+    private void konversiOtomatis() {
+    try {
+        if (angka.getText().isEmpty()) {
+            Hasil.setText("...");
+            return;
+        }
+
+        double celsius = Double.parseDouble(angka.getText());
+        double hasil = 0;
+        String satuan = "";
+
+        if (cToF.isSelected()) {
+            hasil = (celsius * 9 / 5) + 32;
+            satuan = "Fahrenheit";
+        } else if (cToK.isSelected()) {
+            hasil = celsius + 273.15;
+            satuan = "Kelvin";
+        } else if (cToR.isSelected()) {
+            hasil = celsius * 4 / 5;
+            satuan = "Reamur";
+        }
+
+        Hasil.setText(String.format("%.2f %s", hasil, satuan));
+    } catch (NumberFormatException e) {
+        Hasil.setText("Input tidak valid!");
+    }
+}
     private void angkaFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_angkaFocusGained
         if (angka.getText().equals("Dalam Celsius")) {
         angka.setText("");
@@ -180,12 +218,14 @@ public class KonversiSuhu extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel Hasil;
     private javax.swing.JTextField angka;
-    private javax.swing.JButton fah;
+    private javax.swing.JRadioButton cToF;
+    private javax.swing.JRadioButton cToK;
+    private javax.swing.JRadioButton cToR;
+    private javax.swing.ButtonGroup groupKonversi;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
-    private javax.swing.JButton kel;
     private javax.swing.JButton keluar;
-    private javax.swing.JButton rea;
+    private javax.swing.JButton konversi;
     // End of variables declaration//GEN-END:variables
 }
